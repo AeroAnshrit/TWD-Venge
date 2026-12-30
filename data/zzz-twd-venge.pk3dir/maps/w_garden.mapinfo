@@ -1,0 +1,12 @@
+title Winter Garden
+description Tactical Quake 3 courtyard & garden arena with classic cover and flanking routes.
+author Amin (BSD-2-Clause)
+cdtrack 1
+gametype dm
+gametype tdm
+gametype lms
+gametype ca
+gametype ft
+gametype ka
+gametype kh
+gametype duel

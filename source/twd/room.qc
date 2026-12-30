@@ -74,36 +74,37 @@ string modeCvar(float i){
  return "g_dm";
 }
 string mapName(float i){
- if(i==0)return "Stormkeep";
- if(i==1)return "Afterslime";
- if(i==2)return "Atelier";
- if(i==3)return "Boil";
- if(i==4)return "Bromine";
- if(i==5)return "Catharsis";
- if(i==6)return "Courtfun";
- if(i==7)return "Dance";
- if(i==8)return "Darkzone";
- if(i==9)return "Erbium";
- if(i==10)return "Final Rage";
- if(i==11)return "Fuse";
- if(i==12)return "Geoplanetary";
- if(i==13)return "Glow Plant";
- if(i==14)return "Go";
- if(i==15)return "Implosion";
- if(i==16)return "Leave'em Behind";
- if(i==17)return "Nexball Arena";
- if(i==18)return "Opium";
- if(i==19)return "Running Man";
- if(i==20)return "Running Man CTF";
- if(i==21)return "Silent Siege";
- if(i==22)return "Solarium";
- if(i==23)return "Space Elevator";
- if(i==24)return "Techassault";
- if(i==25)return "Trident";
- if(i==26)return "Vorix";
- if(i==27)return "Warfare";
- if(i==28)return "Xoylent";
- return "Stormkeep";
+ if(i==0)return "Stormfront Keep";
+ if(i==1)return "Biohazard Pit";
+ if(i==2)return "Killhouse Foundry";
+ if(i==3)return "Scorched Core";
+ if(i==4)return "Chemical Breach";
+ if(i==5)return "Flagline Bastion";
+ if(i==6)return "Crossfire Court";
+ if(i==7)return "Shatterpoint Flag";
+ if(i==8)return "Blackout Sector";
+ if(i==9)return "Ironclad Compound";
+ if(i==10)return "Last Stand Arena";
+ if(i==11)return "Blast Furnace";
+ if(i==12)return "Orbital Flagway";
+ if(i==13)return "Reactor Lockdown";
+ if(i==14)return "Rushline CTF";
+ if(i==15)return "Ground Zero";
+ if(i==16)return "Velocity Trial";
+ if(i==17)return "Cyberball Stadium";
+ if(i==18)return "Redline District";
+ if(i==19)return "Deadlock Duel";
+ if(i==20)return "Deadlock Frontline";
+ if(i==21)return "Silent Breach";
+ if(i==22)return "Solar Citadel";
+ if(i==23)return "Skyhook Capture";
+ if(i==24)return "Bunker Assault";
+ if(i==25)return "Trident Stronghold";
+ if(i==26)return "Apex Flagzone";
+ if(i==27)return "Total Warfare";
+ if(i==28)return "Neon Sector";
+ if(i==29)return "Winter Garden";
+ return "Stormfront Keep";
 }
 string mapID(float i){
  if(i==0)return "stormkeep";
@@ -135,23 +136,24 @@ string mapID(float i){
  if(i==26)return "vorix";
  if(i==27)return "warfare";
  if(i==28)return "xoylent";
+ if(i==29)return "w_garden";
  return "stormkeep";
 }
 float mapCount(float i){
- if(i==0)return 18;
- if(i==1)return 18;
+ if(i==0)return 19;
+ if(i==1)return 19;
  if(i==2)return 9;
- if(i==3)return 19;
- if(i==4)return 19;
+ if(i==3)return 20;
+ if(i==4)return 20;
  if(i==5)return 12;
- if(i==6)return 18;
- if(i==7)return 18;
- if(i==8)return 18;
+ if(i==6)return 19;
+ if(i==7)return 19;
+ if(i==8)return 19;
  if(i==9)return 18;
  if(i==10)return 19;
  if(i==11)return 19;
  if(i==12)return 18;
- if(i==13)return 11;
+ if(i==13)return 12;
  if(i==14)return 2;
  if(i==15)return 1;
  if(i==16)return 2;
@@ -178,6 +180,7 @@ float list0(float i){
  if(i==15)return 25;
  if(i==16)return 27;
  if(i==17)return 28;
+ if(i==18)return 29;
  return 0;
 }
 float list1(float i){
@@ -199,6 +202,7 @@ float list1(float i){
  if(i==15)return 25;
  if(i==16)return 27;
  if(i==17)return 28;
+ if(i==18)return 29;
  return 0;
 }
 float list2(float i){
@@ -233,6 +237,7 @@ float list3(float i){
  if(i==16)return 25;
  if(i==17)return 27;
  if(i==18)return 28;
+ if(i==19)return 29;
  return 0;
 }
 float list4(float i){
@@ -255,6 +260,7 @@ float list4(float i){
  if(i==16)return 25;
  if(i==17)return 27;
  if(i==18)return 28;
+ if(i==19)return 29;
  return 0;
 }
 float list5(float i){
@@ -291,6 +297,7 @@ float list6(float i){
  if(i==15)return 22;
  if(i==16)return 25;
  if(i==17)return 27;
+ if(i==18)return 29;
  return 0;
 }
 float list7(float i){
@@ -312,6 +319,7 @@ float list7(float i){
  if(i==15)return 25;
  if(i==16)return 27;
  if(i==17)return 28;
+ if(i==18)return 29;
  return 0;
 }
 float list8(float i){
@@ -333,6 +341,7 @@ float list8(float i){
  if(i==15)return 25;
  if(i==16)return 27;
  if(i==17)return 28;
+ if(i==18)return 29;
  return 0;
 }
 float list9(float i){
@@ -433,6 +442,7 @@ float list13(float i){
  if(i==8)return 22;
  if(i==9)return 27;
  if(i==10)return 28;
+ if(i==11)return 29;
  return 0;
 }
 float list14(float i){
@@ -548,8 +558,8 @@ void m_keydown(float k,float a){
  if(row==2)field="room_host";
  string v=get(field);
  if(k==127||a==8){if(len(v)>0)setcv(field,sub(v,0,len(v)-1));return;}
- if(len(v)>=15)return;
- if((a>=48&&a<=57)||(row==2&&a==46)||(row==0&&((a>=65&&a<=90)||(a>=97&&a<=122)||a==95||a==45)))
+ if((row==0&&len(v)>=24)||(row==2&&len(v)>=63))return;
+ if((a>=48&&a<=57)||(row==2&&(a==46||a==45||(a>=65&&a<=90)||(a>=97&&a<=122)))||(row==0&&((a>=65&&a<=90)||(a>=97&&a<=122)||a==95||a==45)))
  setcv(field,cat(v,chr(a)));
 }
 void button(float id,float y,string s){
@@ -572,7 +582,7 @@ void m_draw(float w,float h){
  fill(pos(460,55),xy(1,430),'0.04 0.22 0.38',1,0);
  if(setupRoom)label(518,60,"Host room",31,white);
  else label(518,60,"TWD-Venge",31,white);
- label(518,104,"LAN ROOM   /   9 PLAYERS",14,blue);
+ label(518,104,"ONLINE & LAN   /   64 PLAYERS",14,blue);
  vector m=mouse();
  float x=m_x/sx-ox;float y=m_y/sy-oy;
  hover=-1;
@@ -602,12 +612,12 @@ void m_draw(float w,float h){
   button(0,149,cat("Name   ",get("room_name"),cursor));
   button(1,207,"Host room");
   cursor="";if(row==2)cursor="_";
-  button(2,265,cat("IP     ",get("room_host"),cursor));
+  button(2,265,cat("Host   ",get("room_host"),cursor));
   button(3,323,"Join room");
  }
  if(!setupRoom)button(4,381,"Quit");
  label(518,453,cat("Your IP  ",get("room_ip")),14,muted);
- label(518,480,"UDP 26000   /   LOCAL ONLY",13,blue);
+ label(518,480,"UDP 26000   /   LAN & INTERNET",13,blue);
  fill(m,xy(6,6),white,1,0);
 }
 void GameCommand(string command){if(command=="host" && state()!=2){m_toggle(1);openSetup();}}

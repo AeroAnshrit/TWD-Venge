@@ -5,3 +5,55 @@ Source: https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html
 Note: Verbatim redistribution only; do not alter license clauses.
 Use only for GPL-2 / GPL-2-or-later components (such as engine-layer
 references where applicable).
+
+================================================================================
+THIRD-PARTY MAP & ASSET ATTRIBUTIONS
+================================================================================
+
+1. W_Garden ("Winter Garden")
+   - Source: Quake3-Maps-master (W_Garden/W_Garden.pk3)
+   - Author: Amin
+   - License: BSD 2-Clause License (Copyright (c) 2020, Amin)
+   - Integration: Merged into data/zzz-twd-venge.pk3dir/ with maps/w_garden.mapinfo
+     for native TWD-Venge gameplay modes (existing game mechanics unchanged).
+   - Disclaimer: Provided "AS IS" without warranty per the BSD 2-Clause License.
+
+2. OpenFPS (Dust II & Office Reference Package)
+   - Source: game-main.zip (OpenFPS)
+   - Author: OpenFPS contributors
+   - License: MIT License (Copyright (c) 2026+ OpenFPS)
+   - Integration: Retained as an open-source map/reference archive. Its packed
+     Three.js/WebGL map assets (map.json, office.json, *.bin) are not natively
+     loadable by DarkPlaces/Xonotic .bsp without full geometry conversion and
+     q3map2 compilation; existing TWD-Venge game mechanics remain unchanged.
+
+3. Renamed Map Titles
+   - All existing TWD-Venge-maps.pk3 maps retain their original .bsp files and
+     gameplay mechanics. Display titles are overridden via .mapinfo files in
+     data/zzz-twd-venge.pk3dir/maps/.
+
+================================================================================
+THIRD-PARTY MAP & ASSET ATTRIBUTIONS
+================================================================================
+
+1. W_Garden ("Winter Garden")
+   - Source: Quake3-Maps-master (W_Garden/W_Garden.pk3)
+   - Author: Amin
+   - License: BSD 2-Clause License (Copyright (c) 2020, Amin)
+   - Integration: Merged into data/zzz-twd-venge.pk3dir/ with maps/w_garden.mapinfo
+     for native TWD-Venge gameplay modes (existing game mechanics unchanged).
+   - Disclaimer: Provided "AS IS" without warranty per the BSD 2-Clause License.
+
+2. OpenFPS (Dust II & Office Reference Package)
+   - Source: game-main.zip (OpenFPS)
+   - Author: OpenFPS contributors
+   - License: MIT License (Copyright (c) 2026+ OpenFPS)
+   - Integration: Retained as an open-source map/reference archive. Its packed
+     Three.js/WebGL map assets (map.json, office.json, *.bin) are not natively
+     loadable by DarkPlaces/Xonotic .bsp without full geometry conversion and
+     q3map2 compilation; existing TWD-Venge game mechanics remain unchanged.
+
+3. Renamed Map Titles
+   - All existing TWD-Venge-maps.pk3 maps retain their original .bsp files and
+     gameplay mechanics. Display titles are overridden via .mapinfo files in
+     data/zzz-twd-venge.pk3dir/maps/.

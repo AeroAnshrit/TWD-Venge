@@ -1,0 +1,7 @@
+{
+map	"W_Garden"
+longname	"Winter Garden"
+bots	"Anarki Bones"
+fraglimit	50
+type	"ffa tourney team"
+}

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TWD-Venge — Multiplayer Arena FPS</title>
+  <style>
+    :root {
+      --bg: #050a12;
+      --card: #0b192c;
+      --border: #0e3a61;
+      --accent: #0dc2ff;
+      --text: #eff9ff;
+      --muted: #8cb7d9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #0a2a47 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header {
+      padding: 2.5rem 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    h1 { font-size: 2.4rem; margin-bottom: 0.4rem; }
+    .sub { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.5rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    a.btn {
+      display: inline-block;
+      padding: 0.75rem 1.35rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+      color: var(--bg);
+      background: var(--accent);
+    }
+    a.btn.secondary {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 { font-size: 1.25rem; color: var(--accent); margin-bottom: 0.75rem; }
+    ul, ol { padding-left: 1.25rem; color: var(--muted); }
+    li { margin-bottom: 0.4rem; }
+    code {
+      background: #06101d;
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    .maps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 0.5rem;
+      font-size: 0.92rem;
+    }
+    .map-item {
+      background: #06101d;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.7rem;
+      color: var(--text);
+    }
+    .join-box {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      background: #06101d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      padding: 0.65rem 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .note { color: var(--muted); font-size: 0.88rem; margin-top: 0.6rem; }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 2rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">Windows x64 &bull; Online &amp; LAN &bull; Up to 64 Players</div>
+      <h1>TWD-Venge</h1>
+      <p class="sub">Fast-paced arena FPS built on DarkPlaces / Xonotic. Host rooms for up to 64 players over LAN or the internet on UDP port <code>26000</code>.</p>
+      <div class="btns">
+        <a class="btn" href="https://github.com/AeroAnshrit/TWD-Venge/releases/tag/v1.0.0">Download Data Archives (v1.0.0)</a>
+        <a class="btn secondary" href="https://github.com/AeroAnshrit/TWD-Venge">View Source on GitHub</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card" style="margin-bottom:0">
+        <h2>1. Install</h2>
+        <ol>
+          <li>Clone or download the repo from GitHub.</li>
+          <li>Download the four <code>.pk3</code> archives from <a href="https://github.com/AeroAnshrit/TWD-Venge/releases/tag/v1.0.0" style="color:var(--accent)">Release v1.0.0</a>.</li>
+          <li>Place them inside the <code>data/</code> folder next to <code>TWD-Venge.exe</code>:
+            <ul>
+              <li><code>TWD-Venge-maps.pk3</code></li>
+              <li><code>TWD-Venge-data.pk3</code></li>
+              <li><code>TWD-Venge-legacy-a.pk3</code></li>
+              <li><code>TWD-Venge-music.pk3</code></li>
+            </ul>
+          </li>
+          <li>Launch <code>TWD-Venge.exe</code>.</li>
+        </ol>
+      </section>
+
+      <section class="card" style="margin-bottom:0">
+        <h2>2. Host an Online Room (Up to 64 Players)</h2>
+        <ol>
+          <li>Enter your <strong>Name</strong> and click <strong>Host room</strong>.</li>
+          <li>Pick your <strong>Mode</strong> and <strong>Map</strong>, then click <strong>Start match</strong>.</li>
+          <li>To let players outside your Wi-Fi join:
+            <ul>
+              <li><strong>Option A:</strong> Forward <code>UDP 26000</code> on your router and share your public IP.</li>
+              <li><strong>Option B:</strong> Use a free tunnel like <code>playit.gg</code> (UDP 26000) or <code>ZeroTier</code> / <code>Tailscale</code> and share the generated address.</li>
+            </ul>
+          </li>
+        </ol>
+        <p class="note">Note: GitHub Pages hosts this web hub statically — the live match itself runs on the host's PC over UDP <code>26000</code>.</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>3. Share / Copy a Room Join Address</h2>
+      <p class="note" style="margin-top:0">Paste the host's IP or domain below to copy the exact address or in-game console command.</p>
+      <div class="join-box">
+        <input id="hostInput" type="text" placeholder="e.g. 203.0.113.10 or my-room.playit.gg" />
+        <button onclick="copyCmd()">Copy connect command</button>
+      </div>
+      <p id="copied" class="note"></p>
+    </section>
+
+    <section class="card">
+      <h2>Maps (30 Arenas)</h2>
+      <div class="maps">
+        <div class="map-item">Stormfront Keep</div>
+        <div class="map-item">Winter Garden</div>
+        <div class="map-item">Biohazard Pit</div>
+        <div class="map-item">Killhouse Foundry</div>
+        <div class="map-item">Scorched Core</div>
+        <div class="map-item">Chemical Breach</div>
+        <div class="map-item">Flagline Bastion</div>
+        <div class="map-item">Crossfire Court</div>
+        <div class="map-item">Shatterpoint Flag</div>
+        <div class="map-item">Blackout Sector</div>
+        <div class="map-item">Ironclad Compound</div>
+        <div class="map-item">Last Stand Arena</div>
+        <div class="map-item">Blast Furnace</div>
+        <div class="map-item">Orbital Flagway</div>
+        <div class="map-item">Reactor Lockdown</div>
+        <div class="map-item">Rushline CTF</div>
+        <div class="map-item">Ground Zero</div>
+        <div class="map-item">Velocity Trial</div>
+        <div class="map-item">Cyberball Stadium</div>
+        <div class="map-item">Redline District</div>
+        <div class="map-item">Deadlock Duel</div>
+        <div class="map-item">Deadlock Frontline</div>
+        <div class="map-item">Silent Breach</div>
+        <div class="map-item">Solar Citadel</div>
+        <div class="map-item">Skyhook Capture</div>
+        <div class="map-item">Bunker Assault</div>
+        <div class="map-item">Trident Stronghold</div>
+        <div class="map-item">Apex Flagzone</div>
+        <div class="map-item">Total Warfare</div>
+        <div class="map-item">Neon Sector</div>
+      </div>
+    </section>
+
+    <footer>
+      <p>TWD-Venge &bull; Open source under GPL-2 / GPL-3 / BSD-2-Clause &bull; <a href="https://github.com/AeroAnshrit/TWD-Venge">AeroAnshrit/TWD-Venge</a></p>
+    </footer>
+  </div>
+
+  <script>
+    function copyCmd() {
+      const host = document.getElementById('hostInput').value.trim();
+      const out = document.getElementById('copied');
+      if (!host) { out.textContent = 'Enter a host IP or domain first.'; return; }
+      const cmd = `connect ${host}:26000`;
+      navigator.clipboard.writeText(cmd).then(() => {
+        out.textContent = `Copied: "${cmd}" — paste into the Host field in TWD-Venge (without "connect ") or into the in-game console (~).`;
+      }).catch(() => {
+        out.textContent = `Command: ${cmd}`;
+      });
+    }
+  </script>
+</body>
+</html>

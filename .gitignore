@@ -4,3 +4,7 @@ data/TWD-Venge-maps.pk3
 data/TWD-Venge-data.pk3
 data/TWD-Venge-legacy-a.pk3
 data/TWD-Venge-music.pk3
+
+# Raw source archives (W_Garden is already extracted into data/zzz-twd-venge.pk3dir/)
+game-main.zip
+Quake3-Maps-master.zip

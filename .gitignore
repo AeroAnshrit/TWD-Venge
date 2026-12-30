@@ -8,3 +8,8 @@ data/TWD-Venge-music.pk3
 # Raw source archives (W_Garden is already extracted into data/zzz-twd-venge.pk3dir/)
 game-main.zip
 Quake3-Maps-master.zip
+game-sample-godot-arena-shooter-main.zip
+top-down-shooter-core-main.zip
+
+# Compiled compiler binary
+source/gmqcc/qcc.exe

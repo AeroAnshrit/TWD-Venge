@@ -27,7 +27,57 @@ void m_toggle(float mode) {
  if(mode==2) visible=!visible; else visible=mode;
  if(visible){dest(2);target(2);}else{dest(0);target(1);}
 }
-float roomMode, arena, setupRoom, direction;
+float roomLogic, roomMode, arena, setupRoom, direction;
+float logicCount = 3;
+string logicName(float i){
+ if(i==0)return "1. Godot Arena";
+ if(i==1)return "2. Xonotic Classic";
+ return "3. Top-Down Core";
+}
+string logicCfg(float i){
+ if(i==0)return "logic-godot-arena.cfg";
+ if(i==1)return "logic-xonotic.cfg";
+ return "logic-topdown.cfg";
+}
+string logicGuns(float i){
+ if(i==0)return "Guns: HLAC, Mines, Seeker, Arc, Electro";
+ if(i==1)return "Guns: Full Xonotic Arsenal (Pickups)";
+ return "Guns: Shotgun, MG, Rifle, Mortar";
+}
+float logicModeCount(float l){
+ if(l==0)return 12;
+ if(l==2)return 7;
+ return 19;
+}
+float logicModeID(float l,float idx){
+ if(l==0){
+  if(idx==0)return 0;
+  if(idx==1)return 1;
+  if(idx==2)return 2;
+  if(idx==3)return 3;
+  if(idx==4)return 4;
+  if(idx==5)return 5;
+  if(idx==6)return 8;
+  if(idx==7)return 9;
+  if(idx==8)return 10;
+  if(idx==9)return 11;
+  if(idx==10)return 12;
+  return 13;
+ }
+ if(l==2){
+  if(idx==0)return 0;
+  if(idx==1)return 1;
+  if(idx==2)return 2;
+  if(idx==3)return 5;
+  if(idx==4)return 7;
+  if(idx==5)return 12;
+  return 13;
+ }
+ return idx;
+}
+float currentMode(){
+ return logicModeID(roomLogic, roomMode);
+}
 float modeCount = 19;
 string modeName(float i){
  if(i==0)return "Deathmatch";
@@ -494,25 +544,45 @@ float selectedMap(float i){
 }
 void cycleChoice(float step){
  if(row==0){
+  roomLogic=roomLogic+step;
+  if(roomLogic<0)roomLogic=logicCount-1;
+  if(roomLogic>=logicCount)roomLogic=0;
+  if(roomLogic==0)setcv("room_logic","0");
+  else if(roomLogic==1)setcv("room_logic","1");
+  else setcv("room_logic","2");
+  roomMode=0;
+  arena=0;
+ }else if(row==1){
+  float mc=logicModeCount(roomLogic);
   roomMode=roomMode+step;
-  if(roomMode<0)roomMode=modeCount-1;
-  if(roomMode>=modeCount)roomMode=0;
+  if(roomMode<0)roomMode=mc-1;
+  if(roomMode>=mc)roomMode=0;
   arena=0;
  }else{
+  float m=currentMode();
   arena=arena+step;
-  if(arena<0)arena=mapCount(roomMode)-1;
-  if(arena>=mapCount(roomMode))arena=0;
+  if(arena<0)arena=mapCount(m)-1;
+  if(arena>=mapCount(m))arena=0;
  }
 }
-void openSetup(){setupRoom=1;row=2;hover=-1;}
+void openSetup(){
+ roomLogic=cv("room_logic");
+ if(roomLogic<0||roomLogic>=logicCount)roomLogic=0;
+ roomMode=0;
+ arena=0;
+ setupRoom=1;
+ row=3;
+ hover=-1;
+}
 void launchRoom(){
+ float m=currentMode();
  setupRoom=0;
  row=1;
  m_toggle(0);
  cmd("exec host-room.cfg\n");
- cmd(cat(modeCvar(roomMode)," 1\n"));
- if(roomMode==0)cmd("fraglimit 30\ntimelimit 15\n");
- cmd(cat("map ",mapID(selectedMap(roomMode)),"\n"));
+ cmd(cat("exec ",logicCfg(roomLogic),"\n"));
+ cmd(cat(modeCvar(m)," 1\n"));
+ cmd(cat("map ",mapID(selectedMap(m)),"\n"));
 }
 void m_init(){ row=1; hover=-1; }
 void m_shutdown(){}
@@ -521,15 +591,15 @@ void m_keydown(float k,float a){
  if(!visible)return;
  if(setupRoom){
   if(k==27){setupRoom=0;row=1;return;}
-  if(k==128){row=row-1;if(row<0)row=3;return;}
-  if(k==129||k==9){row=row+1;if(row>3)row=0;return;}
-  if(k==512){if(hover<0||hover>3)return;row=hover;}
-  if(row<2){
+  if(k==128){row=row-1;if(row<0)row=4;return;}
+  if(k==129||k==9){row=row+1;if(row>4)row=0;return;}
+  if(k==512){if(hover<0||hover>4)return;row=hover;}
+  if(row<3){
    if(k==130)cycleChoice(-1);
    if(k==131||k==13)cycleChoice(1);
    if(k==512)cycleChoice(direction);
   }else if(k==13||k==512){
-   if(row==2)launchRoom();
+   if(row==3)launchRoom();
    else {setupRoom=0;row=1;}
   }
   return;
@@ -592,15 +662,16 @@ void m_draw(float w,float h){
  }
  if(setupRoom){
   direction=1;if(x<704)direction=-1;
-  if(hover==4)hover=-1;
-  button(0,149,cat("< ",modeName(roomMode)));
-  button(1,207,cat("< ",mapName(selectedMap(roomMode))));
+  float m=currentMode();
+  button(0,149,cat("< ",logicName(roomLogic)));
+  button(1,207,cat("< ",modeName(m)));
+  button(2,265,cat("< ",mapName(selectedMap(m))));
   label(857,163,">",17,white);
   label(857,221,">",17,white);
-  button(2,265,"Start match");
-  button(3,323,"Back");
-  label(518,393,"Mode first, then map",15,blue);
-  label(518,416,"Click left or right to change",13,muted);
+  label(857,279,">",17,white);
+  button(3,323,"Start match");
+  button(4,381,"Back");
+  label(518,434,logicGuns(roomLogic),12,blue);
  }else if(state()==2){
   if(hover==0||hover==2)hover=-1;
   label(518,161,"MATCH IN PROGRESS",15,muted);

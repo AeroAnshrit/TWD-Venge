@@ -7,7 +7,18 @@ Use only for GPL-2 / GPL-2-or-later components (such as engine-layer
 references where applicable).
 
 ================================================================================
-THIRD-PARTY MAP & ASSET ATTRIBUTIONS
+ENGINE & BASE GAME ATTRIBUTION
+================================================================================
+
+- DarkPlaces Engine (source/darkplaces/)
+  License: GPL-2.0-or-later (see GPL-2)
+
+- Xonotic Game Code & Assets (source/qcsrc/, data/*.pk3)
+  Source: https://xonotic.org/
+  License: GPL-3.0-or-later (see GPL-3)
+
+================================================================================
+THIRD-PARTY MAP, ASSET & REFERENCE ATTRIBUTIONS
 ================================================================================
 
 1. W_Garden ("Winter Garden")
@@ -32,28 +43,24 @@ THIRD-PARTY MAP & ASSET ATTRIBUTIONS
      gameplay mechanics. Display titles are overridden via .mapinfo files in
      data/zzz-twd-venge.pk3dir/maps/.
 
-================================================================================
-THIRD-PARTY MAP & ASSET ATTRIBUTIONS
-================================================================================
+4. Edgegap Arena Shooter (Super Star Fighter fork) - Reference Archive
+   - Source: game-sample-godot-arena-shooter-main.zip
+   - Upstream: https://github.com/DumpsterFireLabs/SuperStarFighter
+   - Author: Dumpster Fire Labs
+   - Engine: Godot 4.7.2 / GDScript
+   - License: MIT License (Copyright (c) 2026 Dumpster Fire Labs)
+     Note: Upstream license restricts derivative works from using the original
+     game's name or studio's name.
+   - Integration: Used strictly as a gameplay/ruleset reference for the native
+     DarkPlaces/Xonotic preset data/zzz-twd-venge.pk3dir/logic-godot-arena.cfg.
+     No GDScript code is executed by TWD-Venge.exe.
 
-1. W_Garden ("Winter Garden")
-   - Source: Quake3-Maps-master (W_Garden/W_Garden.pk3)
-   - Author: Amin
-   - License: BSD 2-Clause License (Copyright (c) 2020, Amin)
-   - Integration: Merged into data/zzz-twd-venge.pk3dir/ with maps/w_garden.mapinfo
-     for native TWD-Venge gameplay modes (existing game mechanics unchanged).
-   - Disclaimer: Provided "AS IS" without warranty per the BSD 2-Clause License.
-
-2. OpenFPS (Dust II & Office Reference Package)
-   - Source: game-main.zip (OpenFPS)
-   - Author: OpenFPS contributors
-   - License: MIT License (Copyright (c) 2026+ OpenFPS)
-   - Integration: Retained as an open-source map/reference archive. Its packed
-     Three.js/WebGL map assets (map.json, office.json, *.bin) are not natively
-     loadable by DarkPlaces/Xonotic .bsp without full geometry conversion and
-     q3map2 compilation; existing TWD-Venge game mechanics remain unchanged.
-
-3. Renamed Map Titles
-   - All existing TWD-Venge-maps.pk3 maps retain their original .bsp files and
-     gameplay mechanics. Display titles are overridden via .mapinfo files in
-     data/zzz-twd-venge.pk3dir/maps/.
+5. Top-Down Shooter Template - Reference Archive
+   - Source: top-down-shooter-core-main.zip
+   - Author: Quiver (https://quiver.dev)
+   - Engine: Godot 4 / GDScript
+   - License: No LICENSE file was included inside the provided archive.
+     Verify upstream repository licensing before redistributing code or assets.
+   - Integration: Used strictly as a gameplay/ruleset reference for the native
+     DarkPlaces/Xonotic preset data/zzz-twd-venge.pk3dir/logic-topdown.cfg.
+     No GDScript code is executed by TWD-Venge.exe.

@@ -1,0 +1,6 @@
+# Large data archives exceeding GitHub's 100 MB file limit.
+# Download these from the GitHub Releases page and place them in data/.
+data/TWD-Venge-maps.pk3
+data/TWD-Venge-data.pk3
+data/TWD-Venge-legacy-a.pk3
+data/TWD-Venge-music.pk3

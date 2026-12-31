@@ -1,5 +1,5 @@
 TWD-Venge
-Windows x64 - Online & LAN edition
+Windows x64 - LAN edition
 
 Built on DarkPlaces (GPL-2.0+) and Xonotic (GPL-3.0+), with a custom Host
 Room menu and three selectable ruleset presets (see root README.txt for full
@@ -17,7 +17,7 @@ Select Start match. Each logic applies its own dedicated weapon loadout,
 player cap, pacing, and camera preset.
 
 Join
-Enter your name and the host's displayed IPv4 address or hostname. Select
+Enter your name and the host's displayed IPv4 address. Select
 Join room. Press Escape during a game to resume, leave the room, or quit.
 
 The game uses UDP port 26000. Allow the game on trusted networks only.

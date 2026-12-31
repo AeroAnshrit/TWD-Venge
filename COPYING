@@ -64,3 +64,18 @@ THIRD-PARTY MAP, ASSET & REFERENCE ATTRIBUTIONS
    - Integration: Used strictly as a gameplay/ruleset reference for the native
      DarkPlaces/Xonotic preset data/zzz-twd-venge.pk3dir/logic-topdown.cfg.
      No GDScript code is executed by TWD-Venge.exe.
+
+6. VRoid Studio CC0 sample characters (anime player models)
+   - Characters: Sendagaya Shino, Sendagaya Shibu, HairSample_Female (female);
+     Sakurada Fumiriya (male)
+   - Author: pixiv Inc. (VRoid Project)
+   - Obtained from: https://github.com/madjin/vrm-samples (vroid/beta/)
+   - License: CC0 1.0 Universal, as declared in the metadata of each .vrm file
+     https://creativecommons.org/publicdomain/zero/1.0/
+   - Changes: polygon count reduced, textures packed together, shorts painted on
+     the body textures, tops tinted by player colour, one recoloured variant.
+   - Integration: Meshes and textures are converted from VRM to the engine's
+     IQM format and bound to the Xonotic player skeleton and animations. Those
+     animations remain under the Xonotic license (GPL-3.0-or-later, see above),
+     so the converted model files are distributed under GPL-3.0-or-later.
+   - TWD-Venge is not affiliated with or endorsed by pixiv Inc.

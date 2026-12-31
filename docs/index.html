@@ -129,9 +129,9 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="badge">Windows x64 &bull; Online &amp; LAN &bull; Up to 64 Players</div>
+      <div class="badge">Windows x64 &bull; LAN &bull; Up to 64 Players</div>
       <h1>TWD-Venge</h1>
-      <p class="sub">Fast-paced arena FPS built on DarkPlaces / Xonotic. Host rooms for up to 64 players over LAN or the internet on UDP port <code>26000</code>.</p>
+      <p class="sub">Fast-paced arena FPS built on DarkPlaces / Xonotic. Host rooms for up to 64 players on the same local network, UDP port <code>26000</code>.</p>
       <div class="btns">
         <a class="btn" href="https://github.com/AeroAnshrit/TWD-Venge/releases/tag/v1.0.0">Download Data Archives (v1.0.0)</a>
         <a class="btn secondary" href="https://github.com/AeroAnshrit/TWD-Venge">View Source on GitHub</a>
@@ -157,16 +157,11 @@
       </section>
 
       <section class="card" style="margin-bottom:0">
-        <h2>2. Host an Online Room (Up to 64 Players)</h2>
+        <h2>2. Host a LAN Room (Up to 64 Players)</h2>
         <ol>
           <li>Enter your <strong>Name</strong> and click <strong>Host room</strong>.</li>
           <li>Pick your <strong>Mode</strong> and <strong>Map</strong>, then click <strong>Start match</strong>.</li>
-          <li>To let players outside your Wi-Fi join:
-            <ul>
-              <li><strong>Option A:</strong> Forward <code>UDP 26000</code> on your router and share your public IP.</li>
-              <li><strong>Option B:</strong> Use a free tunnel like <code>playit.gg</code> (UDP 26000) or <code>ZeroTier</code> / <code>Tailscale</code> and share the generated address.</li>
-            </ul>
-          </li>
+          <li>Everyone on the same network enters the host's IP (shown as <strong>Your IP</strong> in the menu) under <strong>Host</strong> and clicks <strong>Join room</strong>.</li>
         </ol>
         <p class="note">Note: GitHub Pages hosts this web hub statically — the live match itself runs on the host's PC over UDP <code>26000</code>.</p>
       </section>
@@ -174,9 +169,9 @@
 
     <section class="card">
       <h2>3. Share / Copy a Room Join Address</h2>
-      <p class="note" style="margin-top:0">Paste the host's IP or domain below to copy the exact address or in-game console command.</p>
+      <p class="note" style="margin-top:0">Paste the host's IP below to copy the exact address or in-game console command.</p>
       <div class="join-box">
-        <input id="hostInput" type="text" placeholder="e.g. 203.0.113.10 or my-room.playit.gg" />
+        <input id="hostInput" type="text" placeholder="e.g. 192.168.1.20" />
         <button onclick="copyCmd()">Copy connect command</button>
       </div>
       <p id="copied" class="note"></p>
@@ -227,7 +222,7 @@
     function copyCmd() {
       const host = document.getElementById('hostInput').value.trim();
       const out = document.getElementById('copied');
-      if (!host) { out.textContent = 'Enter a host IP or domain first.'; return; }
+      if (!host) { out.textContent = 'Enter a host IP first.'; return; }
       const cmd = `connect ${host}:26000`;
       navigator.clipboard.writeText(cmd).then(() => {
         out.textContent = `Copied: "${cmd}" — paste into the Host field in TWD-Venge (without "connect ") or into the in-game console (~).`;

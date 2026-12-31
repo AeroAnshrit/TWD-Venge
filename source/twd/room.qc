@@ -27,7 +27,7 @@ void m_toggle(float mode) {
  if(mode==2) visible=!visible; else visible=mode;
  if(visible){dest(2);target(2);}else{dest(0);target(1);}
 }
-float roomLogic, roomMode, arena, setupRoom, direction;
+float roomLogic, roomMode, arena, setupRoom, settings, direction;
 float logicCount = 3;
 string logicName(float i){
  if(i==0)return "1. Godot Arena";
@@ -565,6 +565,35 @@ void cycleChoice(float step){
   if(arena>=mapCount(m))arena=0;
  }
 }
+float characterCount = 6;
+string characterName(float i){
+ if(i==1)return "Shino";
+ if(i==2)return "Shibu";
+ if(i==3)return "Neko";
+ if(i==4)return "Fumiriya";
+ if(i==5)return "Fumiriya Blue";
+ return "Erebus (original)";
+}
+string characterID(float i){
+ if(i==1)return "shino";
+ if(i==2)return "shibu";
+ if(i==3)return "neko";
+ if(i==4)return "fumiriya";
+ if(i==5)return "fumiriya_dark";
+ return "erebus";
+}
+float currentCharacter(){
+ string m=get("_cl_playermodel");
+ float i;
+ for(i=1;i<characterCount;i=i+1) if(m==cat("models/player/",characterID(i),".iqm"))return i;
+ return 0;
+}
+void cycleCharacter(float step){
+ float i=currentCharacter()+step;
+ if(i<0)i=characterCount-1;
+ if(i>=characterCount)i=0;
+ cmd(cat("playermodel models/player/",characterID(i),".iqm\nplayerskin 0\n"));
+}
 void openSetup(){
  roomLogic=cv("room_logic");
  if(roomLogic<0||roomLogic>=logicCount)roomLogic=0;
@@ -589,6 +618,17 @@ void m_shutdown(){}
 void m_keyup(float k,float a){}
 void m_keydown(float k,float a){
  if(!visible)return;
+ if(settings){
+  if(k==27){settings=0;row=4;return;}
+  if(k==128||k==129||k==9){row=1-row;return;}
+  if(k==512){if(hover<0||hover>1)return;row=hover;}
+  if(row==0){
+   if(k==130)cycleCharacter(-1);
+   if(k==131||k==13)cycleCharacter(1);
+   if(k==512)cycleCharacter(direction);
+  }else if(k==13||k==512){settings=0;row=4;}
+  return;
+ }
  if(setupRoom){
   if(k==27){setupRoom=0;row=1;return;}
   if(k==128){row=row-1;if(row<0)row=4;return;}
@@ -604,15 +644,16 @@ void m_keydown(float k,float a){
   }
   return;
  }
- if(k==27){if(state()==2)m_toggle(0);else row=4;return;}
- if(k==128){row=row-1;if(row<0)row=4;return;}
- if(k==129||k==9){row=row+1;if(row>4)row=0;return;}
+ if(k==27){if(state()==2)m_toggle(0);else row=5;return;}
+ if(k==128){row=row-1;if(row<0)row=5;return;}
+ if(k==129||k==9){row=row+1;if(row>5)row=0;return;}
  if(k==512){if(hover<0)return;row=hover;if(row==0||row==2)return;}
  if(k==13||k==512){
   if(row==0){row=1;return;}
   if(row==2)row=3;
-  if(row==4){cmd("quit\n");return;}
-  if(state()==2){if(row==1)m_toggle(0);else {cmd("disconnect\n");row=1;}return;}
+  if(row==5){cmd("quit\n");return;}
+  if(row==4){settings=1;row=0;hover=-1;return;}
+  if(state()==2){if(row==1)m_toggle(0);else if(row==3){cmd("disconnect\n");row=1;}return;}
   string nick=get("room_name");
   if(!len(nick))nick="Player";
   if(row==3&&!len(get("room_host"))){row=2;return;}
@@ -628,17 +669,17 @@ void m_keydown(float k,float a){
  if(row==2)field="room_host";
  string v=get(field);
  if(k==127||a==8){if(len(v)>0)setcv(field,sub(v,0,len(v)-1));return;}
- if((row==0&&len(v)>=24)||(row==2&&len(v)>=63))return;
- if((a>=48&&a<=57)||(row==2&&(a==46||a==45||(a>=65&&a<=90)||(a>=97&&a<=122)))||(row==0&&((a>=65&&a<=90)||(a>=97&&a<=122)||a==95||a==45)))
+ if((row==0&&len(v)>=24)||(row==2&&len(v)>=15))return;
+ if((a>=48&&a<=57)||(row==2&&a==46)||(row==0&&((a>=65&&a<=90)||(a>=97&&a<=122)||a==95||a==45)))
  setcv(field,cat(v,chr(a)));
 }
 void button(float id,float y,string s){
  vector bg='0.045 0.11 0.19';
  vector fg=white;
  if(id==hover||id==row){bg='0.03 0.31 0.51';fg=white;}
- fill(pos(518,y),xy(372,46),bg,1,0);
- if(id==row)fill(pos(518,y),xy(4,46),blue,1,0);
- label(536,y+14,s,17,fg);
+ fill(pos(518,y),xy(372,40),bg,1,0);
+ if(id==row)fill(pos(518,y),xy(4,40),blue,1,0);
+ label(536,y+11,s,17,fg);
 }
 void m_draw(float w,float h){
  if(!visible)return;
@@ -650,45 +691,55 @@ void m_draw(float w,float h){
  fill('0 0 0',xy(w/scale,h/scale),'0 0 0',1,0);
  pic(pos(-162,74),"gfx/loading",xy(760,380),white,1,0);
  fill(pos(460,55),xy(1,430),'0.04 0.22 0.38',1,0);
- if(setupRoom)label(518,60,"Host room",31,white);
+ if(settings)label(518,60,"Settings",31,white);
+ else if(setupRoom)label(518,60,"Host room",31,white);
  else label(518,60,"TWD-Venge",31,white);
- label(518,104,"ONLINE & LAN   /   64 PLAYERS",14,blue);
+ label(518,104,"LAN PLAY   /   64 PLAYERS",14,blue);
  vector m=mouse();
  float x=m_x/sx-ox;float y=m_y/sy-oy;
  hover=-1;
- if(x>=518&&x<=890&&y>=149&&y<439){
-  float r=floor((y-149)/58);
-  if(y-149-58*r<46)hover=r;
+ if(x>=518&&x<=890&&y>=149&&y<437){
+  float r=floor((y-149)/48);
+  if(y-149-48*r<40)hover=r;
  }
- if(setupRoom){
+ if(settings){
+  direction=1;if(x<704)direction=-1;
+  if(hover>1)hover=-1;
+  float c=currentCharacter();
+  button(0,149,cat("< ",characterName(c)));
+  label(857,160,">",17,white);
+  button(1,197,"Back");
+  if(c==0)pic(pos(604,250),cat("gfx/characters/",characterID(c)),xy(150,190),white,1,0);
+  else pic(pos(666,250),cat("gfx/characters/",characterID(c)),xy(76,192),white,1,0);
+ }else if(setupRoom){
   direction=1;if(x<704)direction=-1;
   float m=currentMode();
   button(0,149,cat("< ",logicName(roomLogic)));
-  button(1,207,cat("< ",modeName(m)));
-  button(2,265,cat("< ",mapName(selectedMap(m))));
-  label(857,163,">",17,white);
-  label(857,221,">",17,white);
-  label(857,279,">",17,white);
-  button(3,323,"Start match");
-  button(4,381,"Back");
+  button(1,197,cat("< ",modeName(m)));
+  button(2,245,cat("< ",mapName(selectedMap(m))));
+  label(857,160,">",17,white);
+  label(857,208,">",17,white);
+  label(857,256,">",17,white);
+  button(3,293,"Start match");
+  button(4,341,"Back");
   label(518,434,logicGuns(roomLogic),12,blue);
  }else if(state()==2){
   if(hover==0||hover==2)hover=-1;
   label(518,161,"MATCH IN PROGRESS",15,muted);
-  button(1,207,"Resume");
-  button(3,323,"Leave room");
+  button(1,197,"Resume");
+  button(3,293,"Leave room");
  }else{
   string cursor="";
   if(row==0)cursor="_";
   button(0,149,cat("Name   ",get("room_name"),cursor));
-  button(1,207,"Host room");
+  button(1,197,"Host room");
   cursor="";if(row==2)cursor="_";
-  button(2,265,cat("Host   ",get("room_host"),cursor));
-  button(3,323,"Join room");
+  button(2,245,cat("Host   ",get("room_host"),cursor));
+  button(3,293,"Join room");
  }
- if(!setupRoom)button(4,381,"Quit");
+ if(!setupRoom&&!settings){button(4,341,"Settings");button(5,389,"Quit");}
  label(518,453,cat("Your IP  ",get("room_ip")),14,muted);
- label(518,480,"UDP 26000   /   LAN & INTERNET",13,blue);
+ label(518,480,"UDP 26000   /   SAME NETWORK ONLY",13,blue);
  fill(m,xy(6,6),white,1,0);
 }
 void GameCommand(string command){if(command=="host" && state()!=2){m_toggle(1);openSetup();}}

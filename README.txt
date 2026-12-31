@@ -4,7 +4,7 @@ TWD-Venge - README
 
 OVERVIEW
 --------
-TWD-Venge is a customized LAN and online multiplayer FPS built on the
+TWD-Venge is a customized LAN multiplayer FPS built on the
 DarkPlaces engine (GPL-2.0+) and the Xonotic game codebase (GPL-3.0+).
 
 It includes a custom Host Room menu with a 3-way Logic / Ruleset selector
@@ -88,7 +88,27 @@ Host: Enter your name, select Host room, pick:
   3. Map   (filtered to compatible maps for the selected mode)
 Then select Start match.
 
-Join: Enter your name and the host's IPv4 address or hostname, then select
-Join room. The game uses UDP port 26000.
+Join: Enter your name and the host's IPv4 address (shown as "Your IP" in the
+host's menu), then select Join room. The game uses UDP port 26000 and only
+accepts players on the same local network.
+
+
+LAN ONLY
+--------
+The game is for players on the same local network. It has no public server
+list, no web downloads and no internet matchmaking, and it ignores packets from
+outside the local network. Remote console (rcon) is off while its password is
+empty. Allow TWD-Venge.exe through the firewall on trusted networks only.
+
+
+ANIME CHARACTERS
+----------------
+  Female: Sendagaya Shino, Sendagaya Shibu, HairSample_Female
+  Male:   Sakurada Fumiriya (normal and blue hair)
+Everyone starts as Erebus, the original character. To change, open Settings in
+the menu, pick a Character with the arrows, then choose Back. During a match the
+new character appears the next time you respawn. All PCs need the same build.
+VRoid Studio sample characters by pixiv Inc., released under CC0 1.0 and
+converted for this engine. See COPYING, item 6, for sources and licenses.
 
 ================================================================================
